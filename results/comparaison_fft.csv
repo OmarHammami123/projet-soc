@@ -1,0 +1,4 @@
+FFT,n features,SVM (RBF),KNN
+"HDL 8 pts (Q1.15, |X| approx)",12,96.1 ± 1.7 %,94.8 ± 1.7 %
+"numpy 8 pts (flottant, |X| exact)",12,96.3 ± 1.5 %,94.8 ± 1.8 %
+numpy 4 pts (flottant),8,94.1 ± 1.8 %,90.9 ± 2.4 %
