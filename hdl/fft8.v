@@ -3,6 +3,7 @@
 // =============================================================================
 // fft8.v — FFT 8 points, radix-2 à décimation temporelle (DIT), virgule fixe
 // Mini-Projet 5 — FPGA virtuel audio : FFT + classification
+// Équipe : Omar Hammami, Elyes Fandouli
 //
 //  * Entrées  : 8 échantillons complexes signés Q1.15 (IW = 16 bits), en parallèle
 //  * Pipeline : 3 étages papillons + 1 étage module  -> latence 4 cycles
@@ -11,7 +12,7 @@
 //                 sorties X[k] sur IW+3 = 19 bits signés  (X = somme brute, sans 1/N)
 //  * Twiddles : W8^0 = 1, W8^2 = -j (câblés, sans multiplieur)
 //               W8^1, W8^3 = c(±1 - j) avec c = round(cos(pi/4)·2^15) = 23170
-//               -> 2 multiplieurs constants par trame (arrondi au plus proche)
+//               -> 4 multiplications réelles par c par trame (2 twiddles complexes) (arrondi au plus proche)
 //  * Module   : |X| ≈ max(|re|,|im|) + 3/8·min(|re|,|im|)  (alpha-max + beta-min,
 //               erreur max ≈ 6,8 %), sur IW+4 = 20 bits non signés
 // =============================================================================

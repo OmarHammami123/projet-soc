@@ -1,10 +1,11 @@
 // =============================================================================
 // tb_fft8.cpp — banc de test Verilator pour fft8.v ("FPGA virtuel")
+// Mini-Projet 5 — Équipe : Omar Hammami, Elyes Fandouli
 //
 // Usage : ./obj_dir/Vfft8 <entrees.txt> <sorties.txt> [trace.vcd]
 //   entrees.txt : une trame par ligne, 16 entiers signés : re0..re7 im0..im7
 //   sorties.txt : une trame par ligne, 24 entiers : Re0..Re7 Im0..Im7 Mag0..Mag7
-//   trace.vcd   : (optionnel) chronogramme des 64 premiers cycles
+//   trace.vcd   : (optionnel) chronogramme complet de la simulation
 //
 // Une trame est présentée à chaque front d'horloge (débit 1 trame/cycle) ;
 // les sorties sont capturées quand out_valid = 1 (latence 4 cycles).
@@ -21,6 +22,9 @@
 #include <string>
 #include <vector>
 #include <chrono>
+
+// Requis par verilated.cpp sous Windows (MinGW n'accepte pas les symboles "faibles")
+double sc_time_stamp() { return 0; }
 
 static constexpr int IW = 16;
 static constexpr int OW = IW + 3;  // largeur sortie re/im (signée)
@@ -82,8 +86,8 @@ int main(int argc, char** argv) {
 
     uint64_t t = 0;
     auto tick = [&]() {
-        top->clk = 0; top->eval(); if (tfp && t < 128) tfp->dump(t); ++t;
-        top->clk = 1; top->eval(); if (tfp && t < 128) tfp->dump(t); ++t;
+        top->clk = 0; top->eval(); if (tfp) tfp->dump(t); ++t;
+        top->clk = 1; top->eval(); if (tfp) tfp->dump(t); ++t;
     };
 
     // ---------------------------------------------------------------- reset

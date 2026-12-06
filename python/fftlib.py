@@ -1,5 +1,6 @@
 """
 fftlib.py — Mini-Projet 5 : FPGA virtuel audio (FFT 8 points HDL + classification)
+Équipe : Omar Hammami, Elyes Fandouli
 
 Contenu
   * fft8_fixed()       : modèle de référence Python *bit-exact* du module fft8.v
